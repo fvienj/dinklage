@@ -49,18 +49,21 @@ function hourLabel($h) { return date('g A', mktime($h, 0)); }
 function rangeLabel($h) { return date('g A', mktime($h, 0)) . ' - ' . date('g A', mktime($h + 1, 0)); }
 function slotStarted($date, $h) { return strtotime(sprintf('%s %02d:00:00', $date, $h)) <= time(); }
 
-function navbar($active) {
+function navbar($active, $prefix = '') {
     $role = $_SESSION['role'] ?? null; ?>
     <nav class="navbar">
-        <a href="index.php" class="brand">Dinklage</a>
+        <a href="<?= $prefix ?>index.php" class="brand">Dinklage</a>
         <div class="nav-links">
-            <a href="index.php" class="<?= $active == 'book' ? 'active' : '' ?>">Book a court</a>
-            <a href="my_bookings.php" class="<?= $active == 'mine' ? 'active' : '' ?>">My bookings</a>
-            <?php if ($role == 'Admin'): ?><a href="audit_log.php" class="<?= $active == 'audit' ? 'active' : '' ?>">Audit log</a><?php endif; ?>
+            <a href="<?= $prefix ?>index.php" class="<?= $active == 'book' ? 'active' : '' ?>">Book a court</a>
+            <a href="<?= $prefix ?>my_bookings.php" class="<?= $active == 'mine' ? 'active' : '' ?>">My bookings</a>
+            <?php if ($role == 'Admin'): ?>
+                <a href="<?= $prefix ?>audit_log.php" class="<?= $active == 'audit' ? 'active' : '' ?>">Audit log</a>
+                <a href="<?= $prefix ?>backups_storage/backups.php" class="<?= $active == 'backups' ? 'active' : '' ?>">Backups</a>
+            <?php endif; ?>
             <?php if ($role): ?>
-                <a href="logout.php" class="btn-lime"><?= e($role) ?>: <?= e($_SESSION['full_name']) ?> (Logout)</a>
+                <a href="<?= $prefix ?>logout.php" class="btn-lime"><?= e($role) ?>: <?= e($_SESSION['full_name']) ?> (Logout)</a>
             <?php else: ?>
-                <a href="login.php" class="btn-lime">Sign In</a>
+                <a href="<?= $prefix ?>login.php" class="btn-lime">Sign In</a>
             <?php endif; ?>
         </div>
     </nav>
