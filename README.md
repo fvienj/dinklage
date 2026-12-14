@@ -26,13 +26,3 @@ We built the security foundation first using a pure **PHP + MySQL (Laragon)** st
    USE dinklage_db;
    UPDATE users SET role_id = 1 WHERE email = 'your-admin@email.com';
    UPDATE users SET role_id = 2 WHERE email = 'your-staff@email.com';
-
-
-## Current Database ERD (12/5/2026)
-![Project Screenshot](images/database.png)
-
-## Current Web UI (12/5/2026)
-![Project Screenshot](images/index.jpeg)
-![Project Screenshot](images/login.jpeg)
-![Project Screenshot](images/register.jpeg)
-![Project Screenshot](images/audit.jpeg)
