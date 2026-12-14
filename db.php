@@ -3,7 +3,7 @@ session_start();
 
 $host = "localhost";
 $user = "root";
-$pass = "";
+$pass = "1234";
 $db   = "dinklage_db";
 
 $conn = new mysqli($host, $user, $pass, $db);
